@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بۆ تاقانەکەم ئایە ❤️</title>
+    <!-- پاراستنی تایبەتمەندی (Private): ڕێگا نادات بە هیچ شێوەیەک گووگڵ ئەم سایتە لە گەڕاندا پیشان بدات -->
+    <meta name="robots" content="noindex, nofollow">
+    <style>
+        :root {
+            --primary-color: #ff4d6d;
+            --secondary-color: #ff758f;
+            --bg-gradient: linear-gradient(135deg, #ffe5ec 0%, #ffc2d1 100%);
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-gradient);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            text-align: center;
+            padding: 20px;
+            width: 90%;
+            max-width: 550px;
+        }
+
+        /* دوگمەی سەرەکی بۆ دەستپێکردن */
+        .start-screen {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 50px 30px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.2);
+        }
+        .start-btn {
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            border-radius: 30px;
+            font-size: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 8px 20px rgba(255, 77, 109, 0.4);
+            transition: 0.3s;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* لاپەڕەی پاسوۆرد */
+        .lock-screen {
+            display: none;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 40px 30px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .lock-screen input {
+            padding: 14px;
+            width: 80%;
+            border: 2px solid #ffccd5;
+            border-radius: 15px;
+            font-size: 16px;
+            text-align: center;
+            margin-bottom: 20px;
+            outline: none;
+            transition: 0.3s;
+        }
+        .lock-screen input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 10px rgba(255, 77, 109, 0.2);
+        }
+        .lock-screen button {
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 14px 40px;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.3);
+            transition: 0.3s;
+        }
+
+        /* پەیامی هەڵە و کۆمیدی */
+        .hint-message {
+            color: #d90429;
+            font-weight: bold;
+            margin-top: 15px;
+            font-size: 15px;
+            min-height: 22px;
+        }
+
+        /* بەشی ناوەڕۆکی سەرەکی */
+        .content-section {
+            display: none;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 35px 25px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            animation: fadeIn 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9) translateY(30px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        h1 { 
+            color: var(--primary-color); 
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+        
+        /* دوگمەی ڕاکردوو */
+        .btn-container {
+            margin-top: 30px;
+            position: relative;
+            height: 90px;
+        }
+        .choice-btn {
+            padding: 14px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        #yes-btn {
+            background: linear-gradient(90deg, #ff4d6d, #ff758f);
+            color: white;
+        }
+        #no-btn {
+            background-color: #adb5bd;
+            color: white;
+            position: absolute;
+            left: 50px;
+        }
+
+        /* گالەری وێنە */
+        .gallery {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin: 30px 0;
+        }
+        .gallery-card {
+            background: white;
+            padding: 8px;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+        }
+        .gallery img {
+            width: 100%;
+            height: auto;
+            max-height: 350px;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+        .gallery p {
+            margin: 8px 0 3px 0;
+            font-size: 15px;
+            font-weight: bold;
+            color: #666;
+        }
+
+        /* پەیامی ڕۆمانسی کۆتایی */
+        #romantic-note {
+            display: none;
+            margin-top: 25px;
+            padding: 15px;
+            border-radius: 15px;
+            background: #fff0f3;
+            border-right: 5px solid var(--primary-color);
+            color: var(--primary-color);
+            font-size: 20px;
+            font-weight: bold;
+            animation: heartBeat 1.5s infinite;
+        }
+        @keyframes heartBeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.05); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.05); }
+            70% { transform: scale(1); }
+        }
+
+        /* دڵباران */
+        .heart-rain {
+            position: fixed;
+            top: -10px;
+            font-size: 24px;
+            animation: fall linear forwards;
+            z-index: 999;
+            user-select: none;
+            pointer-events: none;
+        }
+        @keyframes fall {
+            to { transform: translateY(105vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- 0. شاشەی دەستپێکردنی سەرەتا -->
+        <div id="start-screen" class="start-screen">
+            <h2 style="color: var(--primary-color); margin-bottom: 25px;">دیارییەک بۆ شازادە ئایە ✨</h2>
+            <button class="start-btn" onclick="startEverything()">کرتە لێرە بکە بۆ کردنەوەی دیارییەکە 🎁</button>
+        </div>
+
+        <!-- ١. لاپەڕەی قفڵ و پاسوۆرد -->
+        <div id="lock-screen" class="lock-screen">
+            <div id="lock-icon" style="font-size: 60px; margin-bottom: 15px;">🔒</div>
+            <h2 id="lock-title">بۆ شازادەکەم ئایە... ✨</h2>
+            <p style="color: #777; font-size: 15px; line-height: 1.6;">تکایە ناوی خۆت بنووسە وەک کۆدی نهێنی بۆ بینینی سوپڕایزەکە:</p>
+            <input type="text" id="password-input" placeholder="کۆدی نهێنی لێرە بنووسە...">
+            <br>
+            <button onclick="checkPassword()">بچۆ ژوورەوە ❤️</button>
+            <div id="hint-msg" class="hint-message"></div>
+        </div>
+
+        <!-- ناوەڕۆکی سەرەکی -->
+        <div id="main-content" class="content-section">
+            <h1>سڵاو ئایە گیان، شاژنی دڵم کەم ❤️</h1>
+            
+            <p style="font-size: 17px; line-height: 1.8; color: #555; padding: 0 10px;">
+                تۆ مانای ژیانی منیت، جوانترین یادگاری و گەورەترین بەختی من لەم جیهانەدا بوونی تۆیە لە تەنیشتم. ئەم شوێنە هێمایەکە بۆ ئەو خۆشەویستییە گەورەیەی هەمە بۆت. ✨
+            </p>
+
+            <div class="gallery">
+                <div class="gallery-card">
+                    <!-- لینکی ڕاستەوخۆی گووگڵ درایڤەکەت لێرە دانراوەتەوە -->
+                    <img src="https://lh3.googleusercontent.com/d/1auTu4Xl3SlRXjIxUC2YJs2DmK0oX1AIq" alt="یادگاری دڵخۆشکەرمان">
+                    <p>جوانترین یادگاری ئێمە پێکەوە 💖</p>
+                </div>
+            </div>
+
+            <p style="font-weight: bold; font-size: 18px; color: #333; margin-top: 25px;">ئایا تۆش محەمەدی خۆتت خۆش دەوێت؟ 🫣</p>
+            
+            <div class="btn-container">
+                <button id="yes-btn" class="choice-btn" onclick="triggerHeartRain()">بەڵێ زۆر! 😍</button>
+                <button id="no-btn" class="choice-btn" onmouseover="fleeButton()" onclick="fleeButton()">نەخێر 😜</button>
+            </div>
+
+            <div id="romantic-note">
+                محەمەد هەمیشە و تا کۆتا لێدانی دڵی، تۆی زۆر خۆش دەوێت... 👑❤️
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let attemptCount = 0; 
+
+        function startEverything() {
+            document.getElementById('start-screen').style.display = 'none';
+            document.getElementById('lock-screen').style.display = 'block';
+        }
+
+        function checkPassword() {
+            var userInput = document.getElementById("password-input").value.trim().toLowerCase();
+            var hint = document.getElementById("hint-msg");
+            
+            if (userInput === "aya" || userInput === "ئایە") {
+                attemptCount++;
+                
+                if (attemptCount === 1) {
+                    hint.style.color = "#d90429";
+                    hint.innerHTML = "ئحم.. ناوت ڕاستە بەڵام سێرڤەرەکەمان دەڵێت دڵنیا نیت! دیسان ناوت بنووسەوە بزانم 🧐";
+                    document.getElementById("password-input").value = "";
+                } 
+                else if (attemptCount === 2) {
+                    hint.style.color = "#ff758f";
+                    hint.innerHTML = "ئەرێ بە جدی کێشەیەک هەیە، سیستەمەکە دەڵێت ئەم کچە زۆر شۆخ و شەنگە، ناتوانم یەکسەر ڕێگای پێبدەم! 😂 جارێکی تریش بنووسە..";
+                    document.getElementById("password-input").value = "";
+                } 
+                else if (attemptCount === 3) {
+                    hint.style.color = "#ff4d6d";
+                    hint.innerHTML = "ئۆخەی سێرڤەرەکە ڕازی بوو! 😍 بەڵام کۆتا جار ناوت بنووسە تا دڵنیا بین کە خۆتیت و کلیلی دڵی محەمەدت لەدەستە؛";
+                    document.getElementById("password-input").value = "";
+                    document.getElementById("lock-icon").innerHTML = "🔓";
+                    document.getElementById("lock-title").innerHTML = "خەریکە دەکرێتەوە... 💕";
+                } 
+                else if (attemptCount >= 4) {
+                    document.getElementById('lock-screen').style.display = 'none';
+                    document.getElementById('main-content').style.display = 'block';
+                }
+            } else {
+                hint.style.color = "#d90429";
+                hint.innerHTML = "کۆدەکە تەواو نییە! ❌ تەنها ناوی شازادە ئایە ڕێگای پێدراوە.";
+            }
+        }
+
+        function fleeButton() {
+            var btn = document.getElementById('no-btn');
+            var x = Math.random() * (window.innerWidth - btn.offsetWidth - 50);
+            var y = Math.random() * (window.innerHeight - btn.offsetHeight - 50);
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        function triggerHeartRain() {
+            document.getElementById('yes-btn').innerHTML = "منیش زیاتر لە گیانم! ❤️✨";
+            document.getElementById('no-btn').style.display = 'none';
+            document.getElementById('romantic-note').style.display = 'block';
+            
+            setInterval(createHeart, 120);
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-rain');
+            
+            const heartTypes = ['❤️', '💖', '💝', '💕'];
+            heart.innerText = heartTypes[Math.floor(Math.random() * heartTypes.length)];
+            
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 2 + 2 + 's';
+            heart.style.fontSize = Math.random() * 25 + 15 + 'px';
+            heart.style.opacity = Math.random() * 0.5 + 0.5;
+            
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 4000);
+        }
+    </script>
+</body>
+</html>
